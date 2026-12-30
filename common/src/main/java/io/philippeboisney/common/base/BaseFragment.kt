@@ -32,7 +32,12 @@ abstract class BaseFragment: Fragment() {
         viewModel.navigation.observe(viewLifecycleOwner, Observer {
             it?.getContentIfNotHandled()?.let { command ->
                 when (command) {
-                    is NavigationCommand.To -> findNavController().navigate(command.directions, getExtras())
+                    is NavigationCommand.To -> {
+                        val navController = findNavController()
+                        if (navController.currentDestination?.getAction(command.directions.actionId) != null) {
+                            navController.navigate(command.directions, getExtras())
+                        }
+                    }
                     is NavigationCommand.Back -> findNavController().navigateUp()
                 }
             }
