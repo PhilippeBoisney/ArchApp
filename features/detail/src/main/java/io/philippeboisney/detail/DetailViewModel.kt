@@ -38,8 +38,10 @@ class DetailViewModel(private val getUserDetailUseCase: GetUserDetailUseCase,
     fun reloadDataWhenUserRefreshes()
             = getUserDetail(true)
 
-    fun userClicksOnAvatarImage(user: User)
-            = navigate(DetailFragmentDirections.actionDetailFragmentToImageDetailFragment(user.avatarUrl))
+    fun userClicksOnAvatarImage(user: User?) {
+        val avatarUrl = user?.avatarUrl ?: return
+        navigate(DetailFragmentDirections.actionDetailFragmentToImageDetailFragment(avatarUrl))
+    }
 
     // ---
 
